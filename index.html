@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMIR Alert — оповещение о детях в опасности</title>
+<meta name="description" content="Гражданская инициатива: система, которая за минуты сообщает спасателям, волонтёрам и жителям района о ребёнке в опасности. Кыргызстан.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #1b1b1b;
+  --muted: #5f6368;
+  --line: #dcdcdc;
+  --soft: #f5f5f3;
+  --red: #b3261e;
+  --red-soft: #fdecea;
+  --amber: #8a5a00;
+  --amber-soft: #fff4dd;
+  --green: #1e6b3a;
+  --green-soft: #e7f4ea;
+  --link: #0b57d0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Golos Text", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.notice { background: var(--ink); color: #fff; font-size: 14px; padding: 8px 0; }
+.notice a { color: #fff; }
+header.top { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+.top-row { display: flex; align-items: center; gap: 24px; min-height: 56px; flex-wrap: wrap; }
+.logo { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--red); }
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+nav a:hover { text-decoration: underline; }
+
+h1 { font-size: 34px; line-height: 1.2; margin: 48px 0 16px; font-weight: 700; max-width: 20ch; }
+h2 { font-size: 22px; line-height: 1.3; margin: 0 0 14px; font-weight: 700; }
+h3 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+p { margin: 0 0 14px; max-width: 68ch; }
+.lead { font-size: 18px; max-width: 60ch; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+section { padding: 36px 0; border-top: 1px solid var(--line); }
+section.first { border-top: 0; padding-top: 0; }
+
+.alert { border: 1px solid var(--line); border-left: 5px solid var(--amber); padding: 16px 18px; margin: 0 0 12px; }
+.alert.critical { border-left-color: var(--red); }
+.alert.found { border-left-color: var(--green); }
+.alert-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 8px; }
+.label { font-size: 13px; font-weight: 600; padding: 1px 8px; }
+.label.critical { background: var(--red-soft); color: var(--red); }
+.label.notice { background: var(--amber-soft); color: var(--amber); }
+.label.found { background: var(--green-soft); color: var(--green); }
+.label.demo { background: var(--soft); color: var(--muted); }
+.alert-name { font-size: 18px; font-weight: 600; }
+.left { margin-left: auto; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0 0 10px; }
+dt { color: var(--muted); font-size: 14px; }
+dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.empty { background: var(--soft); padding: 16px 18px; }
+
+ol.steps { margin: 0; padding-left: 22px; }
+ol.steps li { margin-bottom: 12px; padding-left: 4px; max-width: 66ch; }
+ul { margin: 0 0 14px; padding-left: 22px; max-width: 66ch; }
+ul li { margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border: 1px solid var(--line); }
+th { background: var(--soft); font-weight: 600; }
+
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-top: 16px; }
+form .full { grid-column: 1 / -1; }
+label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; min-width: 0; }
+label small { font-weight: 400; color: var(--muted); }
+input, select, textarea { font: inherit; padding: 9px 10px; border: 1px solid #9a9a9a; border-radius: 4px; background: #fff; color: var(--ink); width: 100%; min-width: 0; }
+textarea { min-height: 80px; resize: vertical; }
+button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 4px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+button.primary { background: var(--ink); color: #fff; }
+button.link { border: 0; padding: 0; background: none; color: var(--link); font-weight: 400; text-decoration: underline; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.errors { color: var(--red); font-size: 14px; }
+.message { background: var(--soft); border: 1px solid var(--line); padding: 14px 16px; white-space: pre-wrap; font-size: 15px; overflow-wrap: anywhere; margin-top: 8px; max-width: 560px; }
+
+.person { display: grid; gap: 2px; margin-bottom: 16px; }
+.person b { font-size: 17px; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  h1 { font-size: 27px; margin-top: 32px; }
+  form { grid-template-columns: 1fr; }
+  nav { gap: 14px; font-size: 14px; }
+  .top-row { gap: 4px 16px; padding: 8px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="notice"><div class="wrap">Проект в разработке, тревоги пока не рассылаются. Если пропал ребёнок, звоните 102 или 112.</div></div>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#top">AMIR <span>Alert</span></a>
+    <nav aria-label="Разделы">
+      <a href="#alerts">Тревоги</a>
+      <a href="#how">Как работает</a>
+      <a href="#demo">Демо</a>
+      <a href="#why">Зачем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="first">
+    <h1>Когда ребёнок в опасности, о нём должны узнать за минуты</h1>
+    <p class="lead">AMIR Alert — гражданская инициатива в Кыргызстане. Мы делаем систему, которая сразу после обращения в 102 или 112 сообщает о пропавшем ребёнке спасателям, волонтёрам и жителям нужного района.</p>
+    <p>Сейчас готов рабочий прототип. Его можно попробовать <a href="#demo">ниже на этой странице</a>. Следующий шаг — пилот в Ала-Арче и Чуйской области вместе с МЧС и горным сообществом.</p>
+  </section>
+
+  <section id="alerts">
+    <h2>Активные тревоги</h2>
+    <div id="feed"></div>
+    <p class="small muted">Настоящие тревоги появятся здесь после запуска пилота. Тревогу выпускает только дежурный оператор по зарегистрированному обращению.</p>
+  </section>
+
+  <section id="how">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li><b>Семья звонит в 102 или 112.</b> Обращение регистрируют, у него появляется номер.</li>
+      <li><b>Оператор проверяет критерии и выпускает тревогу.</b> Это дежурный МВД или МЧС либо координатор поисковой группы. Без номера обращения тревога не выходит.</li>
+      <li><b>Сообщение получают люди в нужном районе.</b> На первом этапе через Telegram и каналы поисковых групп. Дальше через приложение «Түндүк» и SMS от операторов связи.</li>
+      <li><b>Ребёнка нашли — тревогу снимают.</b> Приметы и место сразу скрываются, через сутки запись удаляется.</li>
+    </ol>
+
+    <h3 style="margin-top:24px">Два уровня</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Уровень</th><th>Когда</th><th>Срок действия</th></tr>
+        <tr><td>Критическая тревога</td><td>Ребёнок заблудился в горах или на природе, похищен или ему нужна срочная медпомощь. Прошло не больше суток.</td><td>12 часов</td></tr>
+        <tr><td>Розыск ребёнка</td><td>Ушёл из дома и не выходит на связь, другие случаи.</td><td>72 часа</td></tr>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">В США AMBER Alert выпускают только при похищении. Мы взяли за основу Нидерланды, где есть и второй, более широкий уровень. С 2008 года там выпустили 30 AMBER Alert и 1010 оповещений о пропавших детях, 94% детей нашли (<a href="https://amberadvocate.org/magazine_tags/netherlands" target="_blank" rel="noopener">AMBER Advocate</a>).</p>
+  </section>
+
+  <section id="demo">
+    <h2>Демо: как оператор выпускает тревогу</h2>
+    <p>Заполните форму так, как это сделал бы дежурный. Тревога появится в ленте выше, а под формой будет текст, который получат подписчики. Это демонстрация: данные остаются в вашем браузере и никуда не отправляются.</p>
+    <p><button type="button" class="link" id="fill-example">Заполнить примером</button></p>
+    <form id="alert-form" novalidate>
+      <label for="f-firstName">Имя ребёнка <small>Только имя, без фамилии</small><input id="f-firstName" name="firstName" maxlength="40" autocomplete="off"></label>
+      <label for="f-age">Возраст<input id="f-age" name="age" type="number" min="0" max="17" inputmode="numeric"></label>
+      <label for="f-region">Регион<select id="f-region" name="region"></select></label>
+      <label for="f-situation">Что случилось<select id="f-situation" name="situation"></select></label>
+      <label class="full" for="f-lastSeenPlace">Где видели в последний раз<input id="f-lastSeenPlace" name="lastSeenPlace" maxlength="160"></label>
+      <label for="f-lastSeenAt">Когда <small>Время Бишкека</small><input id="f-lastSeenAt" name="lastSeenAt" type="datetime-local"></label>
+      <label for="f-confirmedBy">Кто подтвердил<select id="f-confirmedBy" name="confirmedBy"></select></label>
+      <label class="full" for="f-description">Приметы <small>Рост, одежда, что было с собой</small><textarea id="f-description" name="description" maxlength="400"></textarea></label>
+      <label for="f-caseNumber">Номер обращения в 102 или 112<input id="f-caseNumber" name="caseNumber" maxlength="40"></label>
+      <div class="full errors" id="form-errors" role="alert"></div>
+      <div class="full buttons"><button type="submit" class="primary">Выпустить демо-тревогу</button></div>
+    </form>
+    <div id="preview" hidden>
+      <h3 style="margin-top:20px">Сообщение для подписчиков</h3>
+      <div class="message" id="preview-text"></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>Зачем это нужно</h2>
+    <p>7 ноября 2026 года 14-летний Амир Кунакунов заблудился при спуске в районе пика Электро в парке «Ала-Арча». В 19:02 он сам позвонил в 112. По словам заместителя министра ЧС, до дежурной спасательной группы информация дошла около 22:00. 9 ноября Амира нашли погибшим от переохлаждения.</p>
+    <p>Проверка Администрации президента установила, что информацию передали несвоевременно, а дежурные службы и спасательные группы плохо взаимодействовали. Кабинет министров поручил МЧС пересмотреть систему оперативного реагирования. Жогорку Кенеш создал депутатскую комиссию.</p>
+    <p>По данным МВД, в 2025 году в Кыргызстане объявили в розыск 746 несовершеннолетних. 33 из них на февраль 2026 года не нашли.</p>
+    <p>AMIR Alert закрывает одну конкретную дыру: время между звонком и моментом, когда о ребёнке узнают те, кто может помочь. Гиды, альпинисты, егеря, водители, жители соседнего села часто находятся ближе, чем спасательный отряд.</p>
+    <p class="small muted">Источники: <a href="https://knews.kg/2026/11/11/gibel-amira-kunakunova-uvoleny-zamministra-i-nachalniki-dvuh-upravlenij-mchs-kyrgyzstana" target="_blank" rel="noopener">Knews</a>, <a href="https://gazeta.kg/incidents/234119-zamglavy-mchs-rasskazal-kak-prohodili-poiski-14-letnego-amira-kunakunova.html" target="_blank" rel="noopener">Gazeta.kg</a>, <a href="https://24.kg/proisshestvija/361358_vnbspkyirgyizstane_vnbsprozyiske_nahoditsya_33nbsppodrostka" target="_blank" rel="noopener">24.kg</a>.</p>
+
+    <h3 style="margin-top:24px">Чего система не делает</h3>
+    <p>Она не заменяет спасателей и милицию и не ищет сама. Исследования американского AMBER Alert показывают, что при похищении незнакомцем оповещение редко успевает помочь, а слишком частые тревоги люди перестают читать (<a href="https://doi.org/10.1177/08874034211026366" target="_blank" rel="noopener">Griffin и др., 2021</a>). Поэтому критерии строгие, срок короткий, а сообщение уходит только в тот район, где оно нужно.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Данные ребёнка</h2>
+    <ul>
+      <li>В тревоге только имя, возраст, приметы и место. Без фамилии и адреса.</li>
+      <li>Фото публикуется только с согласия родителей и после подтверждения милицией.</li>
+      <li>Сообщения очевидцев получают только операторы.</li>
+      <li>Когда ребёнка нашли, приметы и место скрываются сразу. Через 24 часа запись удаляется.</li>
+      <li>Данные должны храниться на государственных серверах Кыргызстана. Код системы открыт.</li>
+    </ul>
+    <p class="small muted">Цифровой кодекс КР относит данные детей к особой категории (<a href="https://icnl.org/wp-content/uploads/KG-Personal-Data-Guidance-Note_Digital-Code_February-10-2026_RU.pdf" target="_blank" rel="noopener">обзор ICNL</a>).</p>
+  </section>
+
+  <section id="plan">
+    <h2>Что сделано и что дальше</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Этап</th><th>Что это</th><th>Статус</th></tr>
+        <tr><td>Прототип</td><td>Правила выпуска тревог, форма оператора, лента, текст сообщения. Логика покрыта тестами.</td><td>Готово, ноябрь 2026</td></tr>
+        <tr><td>Пилот</td><td>Telegram-бот для Ала-Арчи и Чуйской области. Тревогу выпускает координатор по обращению в 112.</td><td>Ищем партнёров</td></tr>
+        <tr><td>Соглашение</td><td>Порядок выпуска тревог с МЧС и МВД. Рассылка через «Түндүк» и операторов связи.</td><td>Готовим предложение</td></tr>
+        <tr><td>Вся страна</td><td>Все регионы, кыргызский и русский языки, точное местоположение звонящего в 112.</td><td>После пилота</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <h2>Кто это делает</h2>
+    <div class="person">
+      <b>Эмирлан Тоголоков</b>
+      <span>основатель и координатор инициативы</span>
+      <span><a href="mailto:emir.togolokov00@gmail.com">emir.togolokov00@gmail.com</a> · Telegram <a href="https://t.me/ojawwe" target="_blank" rel="noopener">@ojawwe</a></span>
+    </div>
+    <p>Название AMIR Alert предложила Таттуу Айдар в <a href="https://www.change.org/p/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%83-amir-alert-%D0%B2-%D0%BA%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD%D0%B5" target="_blank" rel="noopener">петиции на change.org</a>. Использовать имя Амира мы будем только с согласия его семьи.</p>
+    <h3 style="margin-top:20px">Нужна помощь</h3>
+    <ul>
+      <li>Юрист по персональным данным в Кыргызстане.</li>
+      <li>Координатор в Бишкеке, который сможет ходить на встречи.</li>
+      <li>Перевод на кыргызский язык.</li>
+      <li>Разработчики: Telegram-бот, серверная часть.</li>
+      <li>Гиды, спасатели и волонтёры, готовые участвовать в пилоте.</li>
+    </ul>
+    <p>Напишите на почту или в Telegram.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    AMIR Alert, 2026. Некоммерческая инициатива. Код открыт: <a id="repo-link" href="https://github.com/FullStraing/amir-alert" target="_blank" rel="noopener">github.com/FullStraing/amir-alert</a>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
