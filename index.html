@@ -166,7 +166,7 @@ dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
 
 /* author */
 .author { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 32px; margin-top: 32px; background: var(--navy); color: var(--on-navy); border-radius: 16px; padding: 36px; align-items: start; }
-.avatar { width: 132px; height: 132px; border-radius: 50%; background: var(--navy-2); border: 2px solid #46597a; display: grid; place-items: center; font-size: 44px; font-weight: 800; }
+.avatar { width: 132px; height: 132px; border-radius: 50%; border: 2px solid #46597a; object-fit: cover; display: block; }
 .author h3 { font-size: 26px; font-weight: 800; }
 .role { color: #ff8b95; font-weight: 600; margin-top: 4px; }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
@@ -203,7 +203,7 @@ footer a { color: var(--on-navy); }
   .stage.done { border-left-color: var(--green); }
   .stage::before { top: 0; left: -9px; }
   .author { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
-  .avatar { width: 96px; height: 96px; font-size: 32px; }
+  .avatar { width: 96px; height: 96px; }
 }
 </style>
 </head>
@@ -422,7 +422,7 @@ footer a { color: var(--on-navy); }
       <div class="eyebrow">Автор</div>
       <h2>Кто это делает</h2>
       <div class="author">
-        <div class="avatar" aria-hidden="true">ЭТ</div>
+        <img class="avatar" src="author.jpg" alt="Эмирлан Тоголоков" width="132" height="132">
         <div>
           <h3>Эмирлан Тоголоков</h3>
           <div class="role">Основатель и координатор AMIR Alert</div>
