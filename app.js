@@ -126,20 +126,28 @@ function submitAlert(event) {
   $("alerts").scrollIntoView();
 }
 
+const exampleFields = () => ({
+  firstName: "Айжан",
+  age: "9",
+  region: "chui",
+  situation: "lost_nature",
+  lastSeenPlace: "Ущелье Ала-Арча, мост перед альплагерем",
+  lastSeenAt: bishkekNowForInput(90),
+  confirmedBy: "mchs",
+  description: "Рост около 130 см, жёлтая куртка, розовый рюкзак, короткие тёмные волосы",
+  caseNumber: "112-0457",
+});
+
 function fillExample() {
   const form = $("alert-form");
-  const example = {
-    firstName: "Айжан",
-    age: "9",
-    region: "chui",
-    situation: "lost_nature",
-    lastSeenPlace: "Ущелье Ала-Арча, мост перед альплагерем",
-    lastSeenAt: bishkekNowForInput(90),
-    confirmedBy: "mchs",
-    description: "Рост около 130 см, жёлтая куртка, розовый рюкзак, короткие тёмные волосы",
-    caseNumber: "112-0457",
-  };
-  Object.entries(example).forEach(([name, value]) => { form.elements[name].value = value; });
+  Object.entries(exampleFields()).forEach(([name, value]) => { form.elements[name].value = value; });
+}
+
+function renderPhoneExample() {
+  const fields = exampleFields();
+  const draft = { ...fields, age: Number(fields.age), lastSeenAt: `${fields.lastSeenAt}:00+06:00` };
+  const result = buildAlert(draft, Date.now());
+  $("phone-text").textContent = result.ok ? formatMessage(result.alert) : "";
 }
 
 function boot() {
@@ -149,6 +157,7 @@ function boot() {
   $("f-lastSeenAt").value = bishkekNowForInput();
   $("alert-form").addEventListener("submit", submitAlert);
   $("fill-example").addEventListener("click", fillExample);
+  renderPhoneExample();
   renderFeed();
   setInterval(renderFeed, REFRESH_MS);
 }
