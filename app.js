@@ -158,6 +158,10 @@ function boot() {
   $("alert-form").addEventListener("submit", submitAlert);
   $("fill-example").addEventListener("click", fillExample);
   renderPhoneExample();
+  if (location.hash === "#example") {
+    fillExample();
+    $("alert-form").requestSubmit();
+  }
   renderFeed();
   setInterval(renderFeed, REFRESH_MS);
 }
