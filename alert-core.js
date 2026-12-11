@@ -48,10 +48,15 @@ const textRule = (field, min, max, message) => (draft) => {
 
 const RULES = [
   textRule("firstName", 1, 40, "Укажите только имя ребёнка (до 40 символов)."),
-  (d) =>
-    Number.isInteger(Number(d.age)) && Number(d.age) >= 0 && Number(d.age) <= 17
+  (d) => {
+    // Number("") and Number(null) are 0, so an empty age field would
+    // otherwise pass as a newborn. Require a real number or numeric string.
+    const raw = typeof d.age === "string" ? d.age.trim() : d.age;
+    const age = raw === "" || raw === null || typeof raw === "boolean" ? NaN : Number(raw);
+    return Number.isInteger(age) && age >= 0 && age <= 17
       ? null
-      : { field: "age", message: "Система только для детей: возраст от 0 до 17 лет." },
+      : { field: "age", message: "Система только для детей: возраст от 0 до 17 лет." };
+  },
   (d) => (findById(REGIONS, d.region) ? null : { field: "region", message: "Выберите регион." }),
   (d) =>
     findById(SITUATIONS, d.situation) ? null : { field: "situation", message: "Выберите тип ситуации." },
