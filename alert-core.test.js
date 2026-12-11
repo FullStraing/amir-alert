@@ -39,6 +39,17 @@ test("valid draft passes validation", () => {
   assert.deepEqual(result.errors, []);
 });
 
+test("empty age is rejected, not read as a newborn", () => {
+  for (const age of ["", "  ", null, undefined, true]) {
+    const result = validateDraft({ ...validDraft(), age }, NOW);
+    assert.equal(result.ok, false, `age=${String(age)}`);
+    assert.ok(result.errors.some((e) => e.field === "age"));
+  }
+  // A numeric string from a form field still works, as does age 0.
+  assert.equal(validateDraft({ ...validDraft(), age: "12" }, NOW).ok, true);
+  assert.equal(validateDraft({ ...validDraft(), age: 0 }, NOW).ok, true);
+});
+
 test("adults are rejected", () => {
   const result = validateDraft({ ...validDraft(), age: 18 }, NOW);
   assert.equal(result.ok, false);
